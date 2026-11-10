@@ -5,7 +5,7 @@
       "title": "Сырники",
       "category": "Завтрак",
       "servings": 2,
-      "cookingTime": "долгоооооо",
+      "cookingTime": 20,
       "ingredients": [
         "Творог 500 г",
         "Яйцо 1 шт",
