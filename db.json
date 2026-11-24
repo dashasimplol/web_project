@@ -5,7 +5,7 @@
       "title": "Сырники",
       "category": "Завтрак",
       "servings": 2,
-      "cookingTime": 20,
+      "cookingTime": 25,
       "ingredients": [
         "Творог 500 г",
         "Яйцо 1 шт",
@@ -13,6 +13,22 @@
       ],
       "instructions": "Смешать ингредиенты, сформировать сырники и обжарить.",
       "favorite": false
+    },
+    {
+      "title": "борщ",
+      "category": "Обед",
+      "servings": 5,
+      "cookingTime": 90,
+      "instructions": "..............",
+      "ingredients": [
+        "капуста",
+        "свекла",
+        "говядина",
+        "картошка"
+      ],
+      "imageUrl": "",
+      "favorite": false,
+      "id": "wXZI9idZHv8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
