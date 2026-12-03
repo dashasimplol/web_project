@@ -71,8 +71,16 @@ export function sortRecipes(
 
     if (typeof left === "number" && typeof right === "number") {
       return (left - right) * multiplier;
-    }
-
+    } 
     return String(left).localeCompare(String(right), "ru") * multiplier;
   });
 }
+export function paginate<T>(
+  items: T[],
+  page: number,
+  pageSize: number
+): T[] {
+  const start = (page - 1) * pageSize;
+  return items.slice(start, start + pageSize);
+}
+

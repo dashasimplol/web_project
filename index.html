@@ -124,11 +124,21 @@
       </form>
     </section>
 
+    <section>
+      <h2>Недавно просмотренные</h2>
+      <div id="recent-recipes" class="recent-recipes"></div>
+    </section>
+
     <section aria-labelledby="recipes-list-title">
       <h2 id="recipes-list-title">Список рецептов</h2>
       <p id="results-count" aria-live="polite" style="font-weight: bold; color: #555;"></p>
       <button id="retry-button" type="button" hidden>Повторить</button>
       <div id="recipe-list" class="recipe-grid"></div>
+      <div class="pagination" id="pagination">
+        <button type="button" id="prev-page">Назад</button>
+        <span id="page-info">Страница 1</span>
+        <button type="button" id="next-page">Вперёд</button>
+      </div>
     </section>
   </main>
 </body>
