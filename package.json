@@ -1,21 +1,23 @@
 {
-  "name": "kulinaria",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "culinary-book-typescript",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "api": "json-server --watch db.json --port 3001",
     "watch": "tsc --watch",
-    "serve": "npx serve ."
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.5",
-    "typescript": "^5.8.3"
+    "server": "node server/server.js",
+    "seed": "node server/seed.js",
+    "serve": "serve ."
   },
   "dependencies": {
-    "json-server": "^1.0.0-beta.15"
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8",
+    "typescript": "5.7.3"
   }
 }

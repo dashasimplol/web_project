@@ -1,7 +1,7 @@
 import type { Recipe, NewRecipe, RecipeUpdate } from "./types.js";
 import { parseRecipes, parseRecipe } from "./parse.js";
 
-const API_URL = "http://localhost:3001/recipes";
+const API_URL = "http://localhost:3001/api/recipes";
 
 async function request(url: string, init?: RequestInit): Promise<unknown> {
   const response = await fetch(url, init);
@@ -12,12 +12,16 @@ async function request(url: string, init?: RequestInit): Promise<unknown> {
 }
 
 export async function fetchRecipes(query = "", signal?: AbortSignal): Promise<Recipe[]> {
-  const text = query.trim();
-  const url = text
-    ? `${API_URL}?title_like=${encodeURIComponent(text)}`
-    : API_URL;
+  const params = new URLSearchParams();
 
-  const data = await request(url, { signal });
+  if (query.trim()) {
+    params.set("search", query.trim());
+  }
+
+  const queryString = params.toString();
+  const suffix = queryString ? `?${queryString}` : "";
+
+  const data = await request(`${API_URL}${suffix}`, { signal });
   return parseRecipes(data);
 }
 

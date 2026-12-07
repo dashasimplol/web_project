@@ -1,5 +1,5 @@
 import { parseRecipes, parseRecipe } from "./parse.js";
-const API_URL = "http://localhost:3001/recipes";
+const API_URL = "http://localhost:3001/api/recipes";
 async function request(url, init) {
     const response = await fetch(url, init);
     if (!response.ok) {
@@ -8,11 +8,13 @@ async function request(url, init) {
     return await response.json();
 }
 export async function fetchRecipes(query = "", signal) {
-    const text = query.trim();
-    const url = text
-        ? `${API_URL}?title_like=${encodeURIComponent(text)}`
-        : API_URL;
-    const data = await request(url, { signal });
+    const params = new URLSearchParams();
+    if (query.trim()) {
+        params.set("search", query.trim());
+    }
+    const queryString = params.toString();
+    const suffix = queryString ? `?${queryString}` : "";
+    const data = await request(`${API_URL}${suffix}`, { signal });
     return parseRecipes(data);
 }
 export async function createRecipeOnServer(recipe) {
