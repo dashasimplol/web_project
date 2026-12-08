@@ -6,7 +6,7 @@
  "outDir": "./dist",
  "strict": true,
  "noEmitOnError": true,
- "lib": ["ES2020", "DOM"],
+ "lib": ["ES2020", "DOM",  "DOM.Iterable"],
  "moduleResolution": "Bundler"
  },
  "include": ["src/**/*.ts"]

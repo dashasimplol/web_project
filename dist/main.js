@@ -1,3 +1,4 @@
+import { initAuth } from "./auth.js";
 import { isCategory } from "./parse.js";
 import { debounce } from "./debounce.js";
 import { withRetry } from "./retry.js";
@@ -307,4 +308,6 @@ async function init() {
         setState({ status: "error", message: errorMessage(error) });
     }
 }
-void init();
+initAuth(() => {
+    void init();
+});

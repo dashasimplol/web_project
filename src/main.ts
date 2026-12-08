@@ -1,3 +1,4 @@
+import { initAuth } from "./auth.js";
 import type { Category, Recipe, RecipeDraft, RecipeFilter, RecipeUpdate } from "./types.js";
 import { isCategory } from "./parse.js";
 import { debounce } from "./debounce.js";
@@ -399,4 +400,7 @@ async function init(): Promise<void> {
   }
 }
 
-void init();
+initAuth(() => {
+  void init();
+});
+

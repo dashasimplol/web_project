@@ -92,3 +92,25 @@ button:hover {
   opacity: 0.45;
   cursor: not-allowed;
 }
+.auth-panel {
+  max-width: 560px;
+  margin: 32px auto;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}

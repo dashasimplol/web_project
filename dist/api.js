@@ -1,10 +1,15 @@
 import { parseRecipes, parseRecipe } from "./parse.js";
 const API_URL = "http://localhost:3001/api/recipes";
 async function request(url, init) {
-    const response = await fetch(url, init);
+    const response = await fetch(url, {
+        ...init,
+        credentials: "include"
+    });
     if (!response.ok) {
         throw new Error(`Сервер вернул ошибку: ${response.status}`);
     }
+    if (init?.method === "DELETE")
+        return;
     return await response.json();
 }
 export async function fetchRecipes(query = "", signal) {

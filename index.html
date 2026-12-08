@@ -12,7 +12,55 @@
     <h1>Кулинарная книга</h1>
     <p>Лабораторная работа по TypeScript Николаевой Дарьи</p>
   </header>
-  <main>
+
+  <section id="auth-section" class="panel auth-panel">
+    <h2>Вход в кулинарную книгу</h2>
+    <div class="auth-tabs">
+      <button id="show-login" class="button button-quiet" type="button">Войти</button>
+      <button id="show-register" class="button button-quiet" type="button">Регистрация</button>
+    </div>
+
+    <form id="login-form" class="form-grid">
+      <div class="field field-wide">
+        <label for="login-email">Электронная почта</label>
+        <input id="login-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field field-wide">
+        <label for="login-password">Пароль</label>
+        <input id="login-password" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <div class="field field-wide form-actions">
+        <button class="button button-primary" type="submit">Войти</button>
+        <p id="login-message" class="form-message" role="status"></p>
+      </div>
+    </form>
+
+    <form id="register-form" class="form-grid" hidden>
+      <div class="field field-wide">
+        <label for="register-name">Имя</label>
+        <input id="register-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name">
+      </div>
+      <div class="field field-wide">
+        <label for="register-email">Электронная почта</label>
+        <input id="register-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field field-wide">
+        <label for="register-password">Пароль (не менее 8 символов)</label>
+        <input id="register-password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+      </div>
+      <div class="field field-wide form-actions">
+        <button class="button button-primary" type="submit">Создать аккаунт</button>
+        <p id="register-message" class="form-message" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="user-bar" class="panel user-bar" hidden>
+    <span id="current-user"></span>
+    <button id="logout-button" type="button">Выйти</button>
+  </section>
+
+  <main id="app-content" hidden>
     <section aria-labelledby="search-title">
       <h2 id="search-title">Найти рецепт</h2>
       
